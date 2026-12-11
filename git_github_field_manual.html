@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git & GitHub Field Manual — Official Reference Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            gh: {
+              bg: '#0d1117',
+              canvas: '#010409',
+              card: '#161b22',
+              hover: '#1f242c',
+              border: '#30363d',
+              borderMuted: '#21262d',
+              text: '#f0f6fc',
+              muted: '#8b949e',
+              subtle: '#6e7681',
+              blue: '#58a6ff',
+              blueBg: 'rgba(56, 139, 253, 0.12)',
+              blueBorder: 'rgba(56, 139, 253, 0.4)',
+              green: '#238636',
+              greenBright: '#3fb950',
+              greenBg: 'rgba(46, 160, 67, 0.15)',
+              greenBorder: 'rgba(46, 160, 67, 0.4)',
+              yellow: '#d29922',
+              yellowBg: 'rgba(187, 128, 9, 0.15)',
+              yellowBorder: 'rgba(187, 128, 9, 0.4)',
+              red: '#f85149',
+              redBg: 'rgba(248, 81, 73, 0.12)',
+              redBorder: 'rgba(248, 81, 73, 0.4)',
+              purple: '#a371f7',
+              purpleBg: 'rgba(163, 113, 247, 0.15)',
+              purpleBorder: 'rgba(163, 113, 247, 0.4)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar matching GitHub Primer dark theme */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #30363d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #484f58;
+    }
+    .nav-active {
+      background-color: rgba(177, 186, 196, 0.12);
+      color: #f0f6fc;
+      border-left: 3px solid #238636;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-gh-bg text-gh-text font-sans antialiased selection:bg-gh-blue/30 selection:text-white">
+
+  <!-- Top Navigation Header (GitHub Docs Style) -->
+  <header class="sticky top-0 z-40 bg-gh-canvas/95 backdrop-blur border-b border-gh-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-md text-gh-muted hover:text-gh-text hover:bg-gh-card border border-transparent hover:border-gh-border">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <a href="#" class="flex items-center gap-3 group">
+          <!-- GitHub Octocat-inspired Mark -->
+          <div class="w-9 h-9 rounded-full bg-gh-card border border-gh-border flex items-center justify-center group-hover:border-gh-muted transition-colors">
+            <svg class="w-5 h-5 text-gh-text" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path>
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-base sm:text-lg tracking-tight text-gh-text">Git & GitHub Field Manual</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gh-greenBg text-gh-greenBright border border-gh-greenBorder">v2.4+</span>
+            </div>
+            <p class="hidden md:block text-xs text-gh-muted">Complete Command Reference & Workflow Architecture</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Search Filter Bar -->
+      <div class="flex-1 max-w-md">
+        <div class="relative">
+          <svg class="w-4 h-4 text-gh-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Filter commands, flags, or topics..."
+            class="w-full bg-gh-bg border border-gh-border rounded-md pl-9 pr-16 py-1.5 text-sm text-gh-text placeholder-gh-subtle focus:outline-none focus:border-gh-blue focus:ring-1 focus:ring-gh-blue transition-colors"
+          />
+          <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+            <button id="clearSearchBtn" class="hidden text-xs text-gh-muted hover:text-gh-text px-1.5 py-0.5 rounded bg-gh-card border border-gh-border">Esc</button>
+            <kbd id="shortcutBadge" class="hidden sm:inline-block text-[11px] font-mono text-gh-muted bg-gh-card border border-gh-border rounded px-1.5 py-0.5">Ctrl K</kbd>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileBackdrop" class="fixed inset-0 bg-black/70 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-8 py-8">
+
+    <!-- Left Sticky Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-72 shrink-0 bg-gh-bg lg:bg-transparent border-r lg:border-r-0 border-gh-border transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out overflow-y-auto px-4 lg:px-0 py-6 lg:py-0">
+      <div class="pb-3 mb-3 border-b border-gh-border flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-gh-muted">Documentation Index</span>
+        <span id="sectionCounter" class="text-xs font-mono text-gh-subtle">10 Modules</span>
+      </div>
+
+      <nav id="tocNav" class="space-y-1 text-sm">
+        <a href="#sec-1" data-target="sec-1" class="toc-link block px-3 py-2 rounded-md text-gh-muted hover:text-gh-text hover:bg-gh-card/60 transition-colors">
+          <span class="font-mono text-xs text-gh-subtle mr-1.5">01.</span> Setup & Configuration
+        </a>
+        <a href="#sec-2" data-target="sec-2" class="toc-link block px-3 py-2 rounded-md text-gh-muted hover:text-gh-text hover:bg-gh-card/60 transition-colors">
+          <span class="font-mono text-xs text-gh-subtle mr-1.5">02.</span> Cloning & .git Internals
+        </a>
+        <a href="#sec-3" data-target="sec-3" class="toc-link block px-3 py-2 rounded-md text-gh-muted hover:text-gh-text hover:bg-gh-card/60 transition-colors">
+          <span class="font-mono text-xs text-gh-subtle mr-1.5">03.</span> File Lifecycle & Status
+        </a>
+        <a href="#sec-4" data-target="sec-4" class="toc-link block px-3 py-2 rounded-md text-gh-muted hover:text-gh-text hover:bg-gh-card/60 transition-colors">
+          <span class="font-mono text-xs text-gh-subtle mr-1.5">04.</span> Add, Commit & Push
+        </a>
+        <a href="#sec-5" data-target="sec-5" class="toc-link block px-3 py-2 rounded-md text-gh-muted hover:text-gh-text hover:bg-gh-card/60 transition-colors">
+          <span class="font-mono text-xs text-gh-subtle mr-1.5">05.</span> Local Init to GitHub
+        </a>
+        <a href="#sec-6" data-target="sec-6" class="toc-link block px-3 py-2 rounded-md text-gh-muted hover:text-gh-text hover:bg-gh-card/60 transition-colors">
+          <span class="font-mono text-xs text-gh-subtle mr-1.5">06.</span> Branching & Commit Graph
+        </a>
+        <a href="#sec-7" data-target="sec-7" class="toc-link block px-3 py-2 rounded-md text-gh-muted hover:text-gh-text hover:bg-gh-card/60 transition-colors">
+          <span class="font-mono text-xs text-gh-subtle mr-1.5">07.</span> Merging & Pull Requests
+        </a>
+        <a href="#sec-8" data-target="sec-8" class="toc-link block px-3 py-2 rounded-md text-gh-muted hover:text-gh-text hover:bg-gh-card/60 transition-colors">
+          <span class="font-mono text-xs text-gh-subtle mr-1.5">08.</span> Syncing Remote (Pull)
+        </a>
+        <a href="#sec-9" data-target="sec-9" class="toc-link block px-3 py-2 rounded-md text-gh-muted hover:text-gh-text hover:bg-gh-card/60 transition-colors">
+          <span class="font-mono text-xs text-gh-subtle mr-1.5">09.</span> Undoing & Fixing Mistakes
+        </a>
+        <a href="#sec-10" data-target="sec-10" class="toc-link block px-3 py-2 rounded-md text-gh-muted hover:text-gh-text hover:bg-gh-card/60 transition-colors">
+          <span class="font-mono text-xs text-gh-subtle mr-1.5">10.</span> Forking & Open Source
+        </a>
+      </nav>
+
+      <!-- Quick Legend Card -->
+      <div class="mt-6 p-4 rounded-lg bg-gh-card border border-gh-border text-xs space-y-2.5">
+        <div class="font-semibold text-gh-text flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-gh-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Syntax Conventions
+        </div>
+        <p class="text-gh-muted leading-relaxed">
+          Placeholders wrapped in <code class="px-1 py-0.5 rounded bg-gh-canvas text-gh-blue font-mono">&lt;angle-brackets&gt;</code> should be replaced with your own values without the brackets.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <main class="flex-1 min-w-0 space-y-10 pb-20">
+
+      <!-- Hero Banner -->
+      <div class="rounded-lg bg-gh-card border border-gh-border p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gh-green/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-gh-blueBg text-gh-blue border border-gh-blueBorder">Developer Desk Reference</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-gh-purpleBg text-gh-purple border border-gh-purpleBorder">CLI & Web Workflow</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-gh-text tracking-tight mb-3">
+          Git & GitHub Complete Field Manual
+        </h1>
+        <p class="text-gh-muted text-sm sm:text-base max-w-3xl leading-relaxed">
+          A structured, production-ready reference guide covering initial Git configuration, repository cloning, file lifecycle states, local-to-GitHub initialization, branching strategies, pull requests, remote synchronization, and safe history recovery.
+        </p>
+
+        <!-- Quick Pipeline Strip -->
+        <div class="mt-6 pt-5 border-t border-gh-border grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-2.5 rounded-md bg-gh-bg border border-gh-border">
+            <span class="text-gh-subtle block font-mono">STEP 1 · EDIT</span>
+            <span class="font-semibold text-gh-text">Working Directory</span>
+          </div>
+          <div class="p-2.5 rounded-md bg-gh-bg border border-gh-border">
+            <span class="text-gh-blue block font-mono">STEP 2 · git add</span>
+            <span class="font-semibold text-gh-text">Staging Area</span>
+          </div>
+          <div class="p-2.5 rounded-md bg-gh-bg border border-gh-border">
+            <span class="text-gh-purple block font-mono">STEP 3 · git commit</span>
+            <span class="font-semibold text-gh-text">Local Repository</span>
+          </div>
+          <div class="p-2.5 rounded-md bg-gh-bg border border-gh-border">
+            <span class="text-gh-greenBright block font-mono">STEP 4 · git push</span>
+            <span class="font-semibold text-gh-text">GitHub Remote</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="noResults" class="hidden rounded-lg bg-gh-card border border-gh-border p-10 text-center">
+        <svg class="w-10 h-10 text-gh-muted mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <h3 class="text-base font-semibold text-gh-text mb-1">No matching commands found</h3>
+        <p class="text-sm text-gh-muted mb-4">Try searching for <code class="text-gh-blue font-mono">commit</code>, <code class="text-gh-blue font-mono">branch</code>, <code class="text-gh-blue font-mono">reset</code>, or <code class="text-gh-blue font-mono">origin</code>.</p>
+        <button id="resetFilterBtn" class="px-4 py-1.5 rounded-md bg-gh-green hover:bg-[#2ea043] text-white text-sm font-medium transition-colors">
+          Clear Search Filter
+        </button>
+      </div>
+
+      <!-- =====================================================================
+           SECTION 01: INITIAL SETUP & CONFIGURATION
+           ===================================================================== -->
+      <section id="sec-1" class="manual-section scroll-mt-24 rounded-lg bg-gh-card border border-gh-border overflow-hidden">
+        <div class="px-6 py-4 bg-gh-canvas/50 border-b border-gh-border flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded bg-gh-bg border border-gh-border font-mono text-xs text-gh-blue font-semibold">01</span>
+            <h2 class="text-lg sm:text-xl font-semibold text-gh-text">Initial Setup & Configuration</h2>
+          </div>
+          <span class="text-xs text-gh-muted hidden sm:inline">First-time machine setup</span>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <p class="text-sm text-gh-muted leading-relaxed">
+            Before making your first commit, configure your identity. Git embeds your name and email into every commit snapshot so collaborators know who authored each change. Use the <code class="font-mono text-gh-text bg-gh-bg px-1.5 py-0.5 rounded border border-gh-border">--global</code> flag to apply these settings across all repositories on your computer.
+          </p>
+
+          <!-- Command 1 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs text-gh-muted">
+              <span>Set your global author name</span>
+              <span class="font-mono text-gh-subtle">Required</span>
+            </div>
+            <div class="code-block group relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-24 font-mono text-sm overflow-x-auto">
+              <code class="whitespace-nowrap"><span class="text-gh-greenBright">git</span> config <span class="text-gh-purple">--global</span> user.name <span class="text-gh-blue">"Your Name"</span></code>
+              <button data-copy='git config --global user.name "Your Name"' class="copy-btn absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text transition-colors flex items-center gap-1.5">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Command 2 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs text-gh-muted">
+              <span>Set your global email (use your GitHub account email)</span>
+              <span class="font-mono text-gh-subtle">Required</span>
+            </div>
+            <div class="code-block group relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-24 font-mono text-sm overflow-x-auto">
+              <code class="whitespace-nowrap"><span class="text-gh-greenBright">git</span> config <span class="text-gh-purple">--global</span> user.email <span class="text-gh-blue">"your.email@example.com"</span></code>
+              <button data-copy='git config --global user.email "your.email@example.com"' class="copy-btn absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text transition-colors flex items-center gap-1.5">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Command 3 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs text-gh-muted">
+              <span>Verify all active Git configuration settings</span>
+              <span class="font-mono text-gh-subtle">Verification</span>
+            </div>
+            <div class="code-block group relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-24 font-mono text-sm overflow-x-auto">
+              <code class="whitespace-nowrap"><span class="text-gh-greenBright">git</span> config <span class="text-gh-purple">--list</span></code>
+              <button data-copy="git config --list" class="copy-btn absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text transition-colors flex items-center gap-1.5">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 02: CLONING & REPOSITORY BASICS
+           ===================================================================== -->
+      <section id="sec-2" class="manual-section scroll-mt-24 rounded-lg bg-gh-card border border-gh-border overflow-hidden">
+        <div class="px-6 py-4 bg-gh-canvas/50 border-b border-gh-border flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded bg-gh-bg border border-gh-border font-mono text-xs text-gh-blue font-semibold">02</span>
+            <h2 class="text-lg sm:text-xl font-semibold text-gh-text">Cloning & Repository Basics</h2>
+          </div>
+          <span class="text-xs text-gh-muted hidden sm:inline">Remote to Local copy</span>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <p class="text-sm text-gh-muted leading-relaxed">
+            Cloning downloads a complete copy of an existing remote repository from GitHub onto your local machine, including all files, branches, and full commit history.
+          </p>
+
+          <div class="space-y-2">
+            <div class="text-xs text-gh-muted">Clone a remote repository using its HTTPS or SSH URL</div>
+            <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-24 font-mono text-sm overflow-x-auto">
+              <code class="whitespace-nowrap"><span class="text-gh-greenBright">git</span> clone <span class="text-gh-blue">&lt;repo-link&gt;</span></code>
+              <button data-copy="git clone <repo-link>" class="copy-btn absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text transition-colors">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Callout Note completing user's note on the hidden folder -->
+          <div class="rounded-md bg-gh-blueBg border border-gh-blueBorder p-4 flex gap-3">
+            <svg class="w-5 h-5 text-gh-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div class="text-sm space-y-1">
+              <div class="font-semibold text-gh-blue">Note: The Hidden <code class="font-mono bg-gh-canvas/60 px-1.5 py-0.5 rounded">.git</code> Directory</div>
+              <p class="text-gh-text/90 leading-relaxed">
+                When you clone (or initialize) a repository, Git automatically creates a hidden folder named <code class="font-mono text-gh-blue font-semibold">.git</code> inside the project root. This directory is the brain of your repository—it stores all commit history, branch pointers, configuration settings, and remote URLs. <strong>Never delete this folder</strong> unless you intend to strip all Git version tracking from the project. (Use <code class="font-mono text-xs bg-gh-canvas px-1.5 py-0.5 rounded">ls -a</code> in terminal to view hidden folders).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 03: FILE LIFECYCLE & CHECKING STATUS
+           ===================================================================== -->
+      <section id="sec-3" class="manual-section scroll-mt-24 rounded-lg bg-gh-card border border-gh-border overflow-hidden">
+        <div class="px-6 py-4 bg-gh-canvas/50 border-b border-gh-border flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded bg-gh-bg border border-gh-border font-mono text-xs text-gh-blue font-semibold">03</span>
+            <h2 class="text-lg sm:text-xl font-semibold text-gh-text">File Lifecycle & Checking Status</h2>
+          </div>
+          <span class="text-xs text-gh-muted hidden sm:inline">4 Tracked States</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <p class="text-sm text-gh-muted leading-relaxed">
+            Every file inside your working directory exists in one of four lifecycle states. Run <code class="font-mono text-gh-text bg-gh-bg px-1.5 py-0.5 rounded border border-gh-border">git status</code> at any moment to inspect which files are untracked, modified, or staged for the next commit.
+          </p>
+
+          <!-- Check Status Command -->
+          <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-24 font-mono text-sm overflow-x-auto">
+            <code class="whitespace-nowrap"><span class="text-gh-greenBright">git</span> status</code>
+            <button data-copy="git status" class="copy-btn absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text transition-colors">
+              Copy
+            </button>
+          </div>
+
+          <!-- Interactive 4-State Lifecycle Diagram -->
+          <div class="rounded-lg bg-gh-canvas border border-gh-border p-5">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-semibold uppercase tracking-wider text-gh-muted">Interactive Git File Lifecycle Diagram</span>
+              <span class="text-xs text-gh-blue">Click any state to inspect</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <!-- State 1 -->
+              <button type="button" data-state="untracked" class="state-card text-left p-4 rounded-lg bg-gh-card border-2 border-gh-red/60 hover:border-gh-red transition-all focus:outline-none">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-mono font-bold text-gh-red">1. UNTRACKED</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-gh-red"></span>
+                </div>
+                <p class="text-xs text-gh-muted">New file created in folder; Git is not tracking it yet.</p>
+              </button>
+
+              <!-- State 2 -->
+              <button type="button" data-state="unmodified" class="state-card text-left p-4 rounded-lg bg-gh-card border border-gh-border hover:border-gh-muted transition-all focus:outline-none">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-mono font-bold text-gh-text">2. UNMODIFIED</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-gh-muted"></span>
+                </div>
+                <p class="text-xs text-gh-muted">Tracked by Git and matches the last saved commit.</p>
+              </button>
+
+              <!-- State 3 -->
+              <button type="button" data-state="modified" class="state-card text-left p-4 rounded-lg bg-gh-card border border-gh-border hover:border-gh-yellow transition-all focus:outline-none">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-mono font-bold text-gh-yellow">3. MODIFIED</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-gh-yellow"></span>
+                </div>
+                <p class="text-xs text-gh-muted">Tracked file has been edited, but changes aren't staged.</p>
+              </button>
+
+              <!-- State 4 -->
+              <button type="button" data-state="staged" class="state-card text-left p-4 rounded-lg bg-gh-card border border-gh-border hover:border-gh-greenBright transition-all focus:outline-none">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-mono font-bold text-gh-greenBright">4. STAGED</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-gh-greenBright"></span>
+                </div>
+                <p class="text-xs text-gh-muted">Marked via <code class="font-mono">git add</code> to be included in next commit.</p>
+              </button>
+            </div>
+
+            <!-- State Flow Strip -->
+            <div class="mt-4 pt-3 border-t border-gh-borderMuted flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-gh-muted">
+              <span class="text-gh-red">Untracked</span>
+              <span>──(git add)──▶</span>
+              <span class="text-gh-greenBright">Staged</span>
+              <span>──(git commit)──▶</span>
+              <span class="text-gh-text">Unmodified</span>
+              <span>──(edit file)──▶</span>
+              <span class="text-gh-yellow">Modified</span>
+              <span>──(git add)──▶</span>
+              <span class="text-gh-greenBright">Staged</span>
+            </div>
+
+            <!-- Dynamic State Inspector Readout -->
+            <div id="stateInspector" class="mt-4 p-3 rounded bg-gh-bg border border-gh-border text-xs text-gh-text flex items-center justify-between gap-4">
+              <div>
+                <span class="font-semibold text-gh-red font-mono">[UNTRACKED]</span>
+                <span class="text-gh-muted ml-1.5">Appears in red under "Untracked files" in <code class="font-mono text-gh-text">git status</code>. Run <code class="font-mono text-gh-greenBright">git add &lt;file&gt;</code> to start tracking and stage it.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 04: CORE WORKFLOW (ADD, COMMIT, PUSH)
+           ===================================================================== -->
+      <section id="sec-4" class="manual-section scroll-mt-24 rounded-lg bg-gh-card border border-gh-border overflow-hidden">
+        <div class="px-6 py-4 bg-gh-canvas/50 border-b border-gh-border flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded bg-gh-bg border border-gh-border font-mono text-xs text-gh-blue font-semibold">04</span>
+            <h2 class="text-lg sm:text-xl font-semibold text-gh-text">Core Workflow: Add, Commit & Push</h2>
+          </div>
+          <span class="text-xs text-gh-muted hidden sm:inline">Daily Loop</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- Phase 1: Stage -->
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-gh-blueBg text-gh-blue border border-gh-blueBorder">Phase 1 · Stage</span>
+              <span class="text-sm font-medium text-gh-text">Move changes to the Staging Area</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <div class="text-xs text-gh-muted mb-1">Stage a single specific file</div>
+                <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                  <code><span class="text-gh-greenBright">git</span> add <span class="text-gh-blue">&lt;file-name&gt;</span></code>
+                  <button data-copy="git add <file-name>" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+                </div>
+              </div>
+              <div>
+                <div class="text-xs text-gh-muted mb-1">Stage all modified & new files at once</div>
+                <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                  <code><span class="text-gh-greenBright">git</span> add <span class="text-gh-purple">.</span></code>
+                  <button data-copy="git add ." class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 2: Commit -->
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-gh-purpleBg text-gh-purple border border-gh-purpleBorder">Phase 2 · Commit</span>
+              <span class="text-sm font-medium text-gh-text">Record a permanent snapshot in local history</span>
+            </div>
+            <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-24 font-mono text-sm overflow-x-auto">
+              <code><span class="text-gh-greenBright">git</span> commit <span class="text-gh-purple">-m</span> <span class="text-gh-blue">"Descriptive commit message"</span></code>
+              <button data-copy='git commit -m "Descriptive commit message"' class="copy-btn absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+            </div>
+
+            <!-- Shortcut: Add + Commit at once -->
+            <div class="pt-1">
+              <div class="text-xs text-gh-muted mb-1 flex items-center gap-1.5">
+                <span class="text-gh-yellow font-semibold">Shortcut:</span> Stage & commit all already-tracked modified files in one step (skips untracked files)
+              </div>
+              <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-24 font-mono text-sm overflow-x-auto">
+                <code><span class="text-gh-greenBright">git</span> commit <span class="text-gh-purple">-am</span> <span class="text-gh-blue">"Update existing files"</span></code>
+                <button data-copy='git commit -am "Update existing files"' class="copy-btn absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 3: Push -->
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-gh-greenBg text-gh-greenBright border border-gh-greenBorder">Phase 3 · Push</span>
+              <span class="text-sm font-medium text-gh-text">Upload local commits to GitHub remote</span>
+            </div>
+            <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-24 font-mono text-sm overflow-x-auto">
+              <code><span class="text-gh-greenBright">git</span> push origin main</code>
+              <button data-copy="git push origin main" class="copy-btn absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 05: INITIALIZING A LOCAL REPO & PUSHING TO GITHUB
+           ===================================================================== -->
+      <section id="sec-5" class="manual-section scroll-mt-24 rounded-lg bg-gh-card border border-gh-border overflow-hidden">
+        <div class="px-6 py-4 bg-gh-canvas/50 border-b border-gh-border flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded bg-gh-bg border border-gh-border font-mono text-xs text-gh-blue font-semibold">05</span>
+            <h2 class="text-lg sm:text-xl font-semibold text-gh-text">Initializing a Local Folder & Linking to GitHub</h2>
+          </div>
+          <span class="text-xs text-gh-muted hidden sm:inline">Local-First Setup</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <p class="text-sm text-gh-muted leading-relaxed">
+            When you start a project locally on your computer first, use <code class="font-mono text-gh-text bg-gh-bg px-1.5 py-0.5 rounded border border-gh-border">git init</code> to turn the folder into a Git repository, then connect it to a fresh GitHub repository.
+          </p>
+
+          <!-- Step 0: git init -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-gh-greenBright uppercase tracking-wider">Initialize Local Git Repository</div>
+            <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-24 font-mono text-sm overflow-x-auto">
+              <code><span class="text-gh-greenBright">git</span> init</code>
+              <button data-copy="git init" class="copy-btn absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+            </div>
+          </div>
+
+          <!-- 7-Step Checklist -->
+          <div class="space-y-4">
+            <h3 class="text-sm font-semibold text-gh-text border-b border-gh-border pb-2">Step-by-Step: Connecting Local Repo to GitHub</h3>
+
+            <ol class="space-y-4 text-sm">
+              <!-- Step 1 & 2 -->
+              <li class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-gh-bg border border-gh-border text-xs font-mono flex items-center justify-center shrink-0 text-gh-blue font-semibold">1</span>
+                <div class="space-y-1">
+                  <div class="font-medium text-gh-text">Create a new empty repository on GitHub</div>
+                  <p class="text-xs text-gh-muted">Go to <span class="text-gh-blue">github.com/new</span>, name your repository, leave README/gitignore unchecked (if pushing existing code), and click <strong>Create repository</strong>.</p>
+                </div>
+              </li>
+
+              <li class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-gh-bg border border-gh-border text-xs font-mono flex items-center justify-center shrink-0 text-gh-blue font-semibold">2</span>
+                <div class="space-y-1">
+                  <div class="font-medium text-gh-text">Copy the repository HTTPS or SSH link</div>
+                  <p class="text-xs text-gh-muted">Copy the URL shown under <em>Quick setup</em> (e.g., <code class="font-mono text-gh-text">https://github.com/username/repo-name.git</code>).</p>
+                </div>
+              </li>
+
+              <!-- Step 3 -->
+              <li class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-gh-bg border border-gh-border text-xs font-mono flex items-center justify-center shrink-0 text-gh-blue font-semibold">3</span>
+                <div class="flex-1 min-w-0 space-y-2">
+                  <div class="font-medium text-gh-text">Add the GitHub URL as your remote named <code class="font-mono text-gh-blue">origin</code></div>
+                  <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                    <code><span class="text-gh-greenBright">git</span> remote add origin <span class="text-gh-blue">&lt;repo-link&gt;</span></code>
+                    <button data-copy="git remote add origin <repo-link>" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Step 4 -->
+              <li class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-gh-bg border border-gh-border text-xs font-mono flex items-center justify-center shrink-0 text-gh-blue font-semibold">4</span>
+                <div class="flex-1 min-w-0 space-y-2">
+                  <div class="font-medium text-gh-text">Verify the remote fetch & push URLs</div>
+                  <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                    <code><span class="text-gh-greenBright">git</span> remote <span class="text-gh-purple">-v</span></code>
+                    <button data-copy="git remote -v" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Step 5 -->
+              <li class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-gh-bg border border-gh-border text-xs font-mono flex items-center justify-center shrink-0 text-gh-blue font-semibold">5</span>
+                <div class="flex-1 min-w-0 space-y-2">
+                  <div class="font-medium text-gh-text">Check your current local branch name</div>
+                  <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                    <code><span class="text-gh-greenBright">git</span> branch</code>
+                    <button data-copy="git branch" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Step 6 -->
+              <li class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-gh-bg border border-gh-border text-xs font-mono flex items-center justify-center shrink-0 text-gh-blue font-semibold">6</span>
+                <div class="flex-1 min-w-0 space-y-2">
+                  <div class="font-medium text-gh-text">Rename the primary branch to <code class="font-mono text-gh-blue">main</code> (GitHub standard)</div>
+                  <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                    <code><span class="text-gh-greenBright">git</span> branch <span class="text-gh-purple">-M</span> main</code>
+                    <button data-copy="git branch -M main" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Step 7 -->
+              <li class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-gh-bg border border-gh-border text-xs font-mono flex items-center justify-center shrink-0 text-gh-greenBright font-semibold">7</span>
+                <div class="flex-1 min-w-0 space-y-2">
+                  <div class="font-medium text-gh-text">Push code & set upstream tracking (<code class="font-mono text-gh-purple">-u</code>)</div>
+                  <p class="text-xs text-gh-muted">Setting upstream links local <code class="font-mono">main</code> to <code class="font-mono">origin/main</code> so future uploads only require typing <code class="font-mono text-gh-text">git push</code>.</p>
+                  <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                    <code><span class="text-gh-greenBright">git</span> push <span class="text-gh-purple">-u</span> origin main</code>
+                    <button data-copy="git push -u origin main" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 06: BRANCHING & VISUAL BRANCH DIAGRAM
+           ===================================================================== -->
+      <section id="sec-6" class="manual-section scroll-mt-24 rounded-lg bg-gh-card border border-gh-border overflow-hidden">
+        <div class="px-6 py-4 bg-gh-canvas/50 border-b border-gh-border flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded bg-gh-bg border border-gh-border font-mono text-xs text-gh-blue font-semibold">06</span>
+            <h2 class="text-lg sm:text-xl font-semibold text-gh-text">Branching & Visual Commit Graph</h2>
+          </div>
+          <span class="text-xs text-gh-muted hidden sm:inline">Parallel Development</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <p class="text-sm text-gh-muted leading-relaxed">
+            Branches allow multiple developers (or you) to build new features and fix bugs in isolation without destabilizing the production <code class="font-mono text-gh-text bg-gh-bg px-1.5 py-0.5 rounded border border-gh-border">main</code> codebase.
+          </p>
+
+          <!-- Crisp SVG Branch Commit Graph -->
+          <div class="rounded-lg bg-gh-canvas border border-gh-border p-5 overflow-x-auto">
+            <div class="text-xs font-semibold uppercase tracking-wider text-gh-muted mb-3">Branch Divergence Architecture</div>
+            <svg viewBox="0 0 680 175" class="w-full min-w-[520px] h-auto select-none" role="img" aria-label="Git branch graph showing feature branch diverging from main">
+              <!-- Feature Branch Line -->
+              <path d="M 220 120 C 260 120, 270 50, 310 50 L 530 50" fill="none" stroke="#a371f7" stroke-width="3" stroke-linecap="round"/>
+              <!-- Main Branch Line -->
+              <line x1="60" y1="120" x2="600" y2="120" stroke="#3fb950" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Feature Branch Nodes -->
+              <circle cx="330" cy="50" r="10" fill="#161b22" stroke="#a371f7" stroke-width="3"/>
+              <text x="330" y="28" text-anchor="middle" fill="#8b949e" font-family="JetBrains Mono, monospace" font-size="11">feat-1</text>
+
+              <circle cx="460" cy="50" r="10" fill="#161b22" stroke="#a371f7" stroke-width="3"/>
+              <text x="460" y="28" text-anchor="middle" fill="#8b949e" font-family="JetBrains Mono, monospace" font-size="11">feat-2</text>
+
+              <!-- Feature Tag -->
+              <rect x="495" y="37" width="118" height="26" rx="6" fill="rgba(163, 113, 247, 0.18)" stroke="#a371f7" stroke-width="1.5"/>
+              <text x="554" y="54" text-anchor="middle" fill="#d2a8ff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">feature-branch</text>
+
+              <!-- Main Branch Nodes -->
+              <circle cx="80" cy="120" r="10" fill="#161b22" stroke="#3fb950" stroke-width="3"/>
+              <text x="80" y="148" text-anchor="middle" fill="#8b949e" font-family="JetBrains Mono, monospace" font-size="11">C1</text>
+
+              <circle cx="220" cy="120" r="10" fill="#238636" stroke="#3fb950" stroke-width="3"/>
+              <text x="220" y="148" text-anchor="middle" fill="#f0f6fc" font-family="JetBrains Mono, monospace" font-size="11">C2 (split)</text>
+
+              <circle cx="380" cy="120" r="10" fill="#161b22" stroke="#3fb950" stroke-width="3"/>
+              <text x="380" y="148" text-anchor="middle" fill="#8b949e" font-family="JetBrains Mono, monospace" font-size="11">C3</text>
+
+              <circle cx="520" cy="120" r="10" fill="#161b22" stroke="#3fb950" stroke-width="3"/>
+              <text x="520" y="148" text-anchor="middle" fill="#8b949e" font-family="JetBrains Mono, monospace" font-size="11">C4</text>
+
+              <!-- Main Tag -->
+              <rect x="555" y="107" width="66" height="26" rx="6" fill="rgba(46, 160, 67, 0.2)" stroke="#3fb950" stroke-width="1.5"/>
+              <text x="588" y="124" text-anchor="middle" fill="#3fb950" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">MAIN</text>
+            </svg>
+          </div>
+
+          <!-- Branching Commands Table / Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <div class="text-xs text-gh-muted">List all local branches (active branch has <code class="text-gh-greenBright">*</code>)</div>
+              <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                <code><span class="text-gh-greenBright">git</span> branch</code>
+                <button data-copy="git branch" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs text-gh-muted">Rename current branch to <code class="font-mono text-gh-text">main</code></div>
+              <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                <code><span class="text-gh-greenBright">git</span> branch <span class="text-gh-purple">-M</span> main</code>
+                <button data-copy="git branch -M main" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs text-gh-muted">Navigate / switch to an existing branch</div>
+              <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                <code><span class="text-gh-greenBright">git</span> checkout <span class="text-gh-blue">&lt;branch-name&gt;</span></code>
+                <button data-copy="git checkout <branch-name>" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs text-gh-muted">Create a new branch and immediately switch to it</div>
+              <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                <code><span class="text-gh-greenBright">git</span> checkout <span class="text-gh-purple">-b</span> <span class="text-gh-blue">&lt;new-branch-name&gt;</span></code>
+                <button data-copy="git checkout -b <new-branch-name>" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs text-gh-muted">Delete a merged local branch</div>
+              <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                <code><span class="text-gh-greenBright">git</span> branch <span class="text-gh-purple">-d</span> <span class="text-gh-blue">&lt;branch-name&gt;</span></code>
+                <button data-copy="git branch -d <branch-name>" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs text-gh-muted">Push a new local feature branch to GitHub</div>
+              <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                <code><span class="text-gh-greenBright">git</span> push <span class="text-gh-purple">--set-upstream</span> origin <span class="text-gh-blue">&lt;branch-name&gt;</span></code>
+                <button data-copy="git push --set-upstream origin <branch-name>" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 07: MERGING & PULL REQUESTS (PRs)
+           ===================================================================== -->
+      <section id="sec-7" class="manual-section scroll-mt-24 rounded-lg bg-gh-card border border-gh-border overflow-hidden">
+        <div class="px-6 py-4 bg-gh-canvas/50 border-b border-gh-border flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded bg-gh-bg border border-gh-border font-mono text-xs text-gh-blue font-semibold">07</span>
+            <h2 class="text-lg sm:text-xl font-semibold text-gh-text">Merging Code & GitHub Pull Requests</h2>
+          </div>
+          <span class="text-xs text-gh-muted hidden sm:inline">Integrating Changes</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <div class="text-xs text-gh-muted">Compare commits, files & line differences between branches</div>
+              <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-20 font-mono text-sm overflow-x-auto">
+                <code><span class="text-gh-greenBright">git</span> diff <span class="text-gh-blue">&lt;branch-name&gt;</span></code>
+                <button data-copy="git diff <branch-name>" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs text-gh-muted">Merge <code class="font-mono text-gh-text">&lt;branch-name&gt;</code> into your active branch</div>
+              <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-20 font-mono text-sm overflow-x-auto">
+                <code><span class="text-gh-greenBright">git</span> merge <span class="text-gh-blue">&lt;branch-name&gt;</span></code>
+                <button data-copy="git merge <branch-name>" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- GitHub Pull Request Workflow Card -->
+          <div class="rounded-lg bg-gh-bg border border-gh-border p-5 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gh-green text-white flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"></path>
+                </svg>
+                GitHub Pull Request (PR)
+              </span>
+              <span class="text-sm font-semibold text-gh-text">Team Code Review & Merge Workflow</span>
+            </div>
+            <p class="text-sm text-gh-muted leading-relaxed">
+              A <strong class="text-gh-text">Pull Request</strong> lets you notify team members about changes you have pushed to a branch in a GitHub repository. Once opened, collaborators can review the diff, leave inline comments, request changes, and approve merging into <code class="font-mono text-gh-text">main</code>.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
+              <div class="p-2.5 rounded bg-gh-card border border-gh-border">
+                <span class="font-mono text-gh-blue block mb-0.5">1. Push Branch</span>
+                <span class="text-gh-muted">Push feature branch to GitHub</span>
+              </div>
+              <div class="p-2.5 rounded bg-gh-card border border-gh-border">
+                <span class="font-mono text-gh-greenBright block mb-0.5">2. Compare & Pull Request</span>
+                <span class="text-gh-muted">Click the green prompt banner on GitHub</span>
+              </div>
+              <div class="p-2.5 rounded bg-gh-card border border-gh-border">
+                <span class="font-mono text-gh-purple block mb-0.5">3. Review & Merge PR</span>
+                <span class="text-gh-muted">Discuss code & click Merge Pull Request</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 08: SYNCING WITH REMOTE (PULL)
+           ===================================================================== -->
+      <section id="sec-8" class="manual-section scroll-mt-24 rounded-lg bg-gh-card border border-gh-border overflow-hidden">
+        <div class="px-6 py-4 bg-gh-canvas/50 border-b border-gh-border flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded bg-gh-bg border border-gh-border font-mono text-xs text-gh-blue font-semibold">08</span>
+            <h2 class="text-lg sm:text-xl font-semibold text-gh-text">Syncing Local Repo with Remote (Pull)</h2>
+          </div>
+          <span class="text-xs text-gh-muted hidden sm:inline">Fetch + Merge</span>
+        </div>
+
+        <div class="p-6 space-y-4">
+          <p class="text-sm text-gh-muted leading-relaxed">
+            When teammates merge changes into GitHub (or you edit files directly on GitHub.com), use <code class="font-mono text-gh-text bg-gh-bg px-1.5 py-0.5 rounded border border-gh-border">git pull</code> to fetch and download remote content and immediately update your local repository to match.
+          </p>
+
+          <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-24 font-mono text-sm overflow-x-auto">
+            <code><span class="text-gh-greenBright">git</span> pull origin main</code>
+            <button data-copy="git pull origin main" class="copy-btn absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 09: UNDOING & FIXING MISTAKES
+           ===================================================================== -->
+      <section id="sec-9" class="manual-section scroll-mt-24 rounded-lg bg-gh-card border border-gh-border overflow-hidden">
+        <div class="px-6 py-4 bg-gh-canvas/50 border-b border-gh-border flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded bg-gh-bg border border-gh-border font-mono text-xs text-gh-blue font-semibold">09</span>
+            <h2 class="text-lg sm:text-xl font-semibold text-gh-text">Undoing & Fixing Mistakes (<code class="font-mono text-base">git reset</code>)</h2>
+          </div>
+          <span class="text-xs text-gh-muted hidden sm:inline">History Recovery</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- Prerequisite: git log -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gh-muted font-medium">First, view commit history to inspect messages & copy commit hashes:</span>
+              <span class="font-mono text-gh-blue">Inspect History</span>
+            </div>
+            <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3.5 pr-24 font-mono text-sm overflow-x-auto">
+              <code><span class="text-gh-greenBright">git</span> log</code>
+              <button data-copy="git log" class="copy-btn absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+            </div>
+          </div>
+
+          <!-- Case 1 -->
+          <div class="p-4 rounded-lg bg-gh-bg border border-gh-border space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-gh-blueBg text-gh-blue border border-gh-blueBorder">Case 1</span>
+              <h3 class="text-sm font-semibold text-gh-text">Unstage Staged Changes (Undo <code class="font-mono text-xs">git add</code>)</h3>
+            </div>
+            <p class="text-xs text-gh-muted">Removes files from the staging area while keeping your actual file edits intact in the working directory.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <div class="text-xs text-gh-subtle mb-1">Unstage a specific file</div>
+                <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                  <code><span class="text-gh-greenBright">git</span> reset <span class="text-gh-blue">&lt;file-name&gt;</span></code>
+                  <button data-copy="git reset <file-name>" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+                </div>
+              </div>
+              <div>
+                <div class="text-xs text-gh-subtle mb-1">Unstage all staged files at once</div>
+                <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                  <code><span class="text-gh-greenBright">git</span> reset</code>
+                  <button data-copy="git reset" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case 2 -->
+          <div class="p-4 rounded-lg bg-gh-bg border border-gh-border space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-gh-yellowBg text-gh-yellow border border-gh-yellowBorder">Case 2</span>
+              <h3 class="text-sm font-semibold text-gh-text">Undo the Most Recent Commit (1 Commit Back)</h3>
+            </div>
+            <p class="text-xs text-gh-muted">Moves the branch pointer back by 1 commit (<code class="font-mono text-gh-text">HEAD~1</code>) and unstages the changes, keeping your edited files in the working directory.</p>
+            <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+              <code><span class="text-gh-greenBright">git</span> reset HEAD~1</code>
+              <button data-copy="git reset HEAD~1" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+            </div>
+          </div>
+
+          <!-- Case 3 -->
+          <div class="p-4 rounded-lg bg-gh-bg border border-gh-border space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-gh-purpleBg text-gh-purple border border-gh-purpleBorder">Case 3</span>
+              <h3 class="text-sm font-semibold text-gh-text">Undo Multiple Commits Using a Commit Hash</h3>
+            </div>
+            <p class="text-xs text-gh-muted">Grab the target <code class="font-mono text-gh-text">&lt;commit-hash&gt;</code> from <code class="font-mono text-gh-text">git log</code> to rewind history back to that exact snapshot.</p>
+
+            <div class="space-y-3">
+              <div>
+                <div class="text-xs text-gh-muted mb-1">Soft/Mixed Reset: Rewinds commits but <strong>keeps</strong> code changes in your working folder</div>
+                <div class="code-block relative rounded-md bg-gh-canvas border border-gh-border p-3 pr-20 font-mono text-sm overflow-x-auto">
+                  <code><span class="text-gh-greenBright">git</span> reset <span class="text-gh-blue">&lt;commit-hash&gt;</span></code>
+                  <button data-copy="git reset <commit-hash>" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-gh-redBg text-gh-red border border-gh-redBorder">DESTRUCTIVE WARNING</span>
+                  <span class="text-xs text-gh-muted">Hard Reset: Rewinds commits AND <strong>permanently deletes</strong> all file changes after that commit</span>
+                </div>
+                <div class="code-block relative rounded-md bg-gh-canvas border border-gh-redBorder p-3 pr-20 font-mono text-sm overflow-x-auto">
+                  <code><span class="text-gh-greenBright">git</span> reset <span class="text-gh-red font-semibold">--hard</span> <span class="text-gh-blue">&lt;commit-hash&gt;</span></code>
+                  <button data-copy="git reset --hard <commit-hash>" class="copy-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-gh-card hover:bg-gh-hover border border-gh-border text-xs font-sans text-gh-muted hover:text-gh-text">Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 10: FORKING ON GITHUB
+           ===================================================================== -->
+      <section id="sec-10" class="manual-section scroll-mt-24 rounded-lg bg-gh-card border border-gh-border overflow-hidden">
+        <div class="px-6 py-4 bg-gh-canvas/50 border-b border-gh-border flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="px-2 py-0.5 rounded bg-gh-bg border border-gh-border font-mono text-xs text-gh-blue font-semibold">10</span>
+            <h2 class="text-lg sm:text-xl font-semibold text-gh-text">Forking & Open-Source Contribution</h2>
+          </div>
+          <span class="text-xs text-gh-muted hidden sm:inline">GitHub Web Feature</span>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-gh-bg border border-gh-border flex items-center justify-center shrink-0 text-gh-text">
+              <svg class="w-5 h-5" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"></path>
+              </svg>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="text-base font-semibold text-gh-text">What is a Fork?</h3>
+              <p class="text-sm text-gh-muted leading-relaxed">
+                A <strong class="text-gh-text">Fork</strong> is a brand-new repository copied directly from another user's existing repository onto your own GitHub account. It acts as a personal "rough copy" that shares the exact same code and visibility settings as the original <span class="text-gh-blue font-mono">upstream</span> repository—allowing you to freely experiment or build features without affecting the original project.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4-Step Open Source Workflow -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+            <div class="p-3.5 rounded-lg bg-gh-bg border border-gh-border space-y-1">
+              <span class="text-xs font-mono font-bold text-gh-blue">STEP 1 · FORK</span>
+              <div class="text-sm font-semibold text-gh-text">Click "Fork" on GitHub</div>
+              <p class="text-xs text-gh-muted">Creates a personal copy under your GitHub profile.</p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-gh-bg border border-gh-border space-y-1">
+              <span class="text-xs font-mono font-bold text-gh-purple">STEP 2 · CLONE</span>
+              <div class="text-sm font-semibold text-gh-text"><code class="font-mono text-xs">git clone &lt;your-fork&gt;</code></div>
+              <p class="text-xs text-gh-muted">Download your forked repo to your local computer.</p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-gh-bg border border-gh-border space-y-1">
+              <span class="text-xs font-mono font-bold text-gh-yellow">STEP 3 · BRANCH & PUSH</span>
+              <div class="text-sm font-semibold text-gh-text">Commit on a new branch</div>
+              <p class="text-xs text-gh-muted">Make edits, commit locally, and push to your fork.</p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-gh-bg border border-gh-border space-y-1">
+              <span class="text-xs font-mono font-bold text-gh-greenBright">STEP 4 · PULL REQUEST</span>
+              <div class="text-sm font-semibold text-gh-text">Contribute Upstream</div>
+              <p class="text-xs text-gh-muted">Open a PR from your fork back to the original repo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-gh-border bg-gh-canvas py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gh-muted">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-gh-greenBright"></span>
+        <span>Git & GitHub Field Manual · Built with GitHub Primer Dark Palette</span>
+      </div>
+      <div class="font-mono text-gh-subtle">
+        Press <kbd class="px-1.5 py-0.5 rounded bg-gh-card border border-gh-border text-gh-muted">Ctrl+K</kbd> anytime to search commands
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Copy-to-Clipboard Handler (uses execCommand fallback for reliable iframe compatibility)
+      const copyButtons = document.querySelectorAll('.copy-btn');
+      copyButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const textToCopy = btn.getAttribute('data-copy');
+          if (!textToCopy) return;
+
+          const textarea = document.createElement('textarea');
+          textarea.value = textToCopy;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+
+          try {
+            document.execCommand('copy');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<svg class="w-3.5 h-3.5 text-gh-greenBright inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span class="text-gh-greenBright font-medium">Copied!</span>`;
+            btn.classList.add('border-gh-greenBorder', 'bg-gh-greenBg');
+
+            setTimeout(() => {
+              btn.innerHTML = originalHTML;
+              btn.classList.remove('border-gh-greenBorder', 'bg-gh-greenBg');
+            }, 1600);
+          } catch (err) {
+            console.error('Failed to copy command:', err);
+          } finally {
+            document.body.removeChild(textarea);
+          }
+        });
+      });
+
+      // 2. Interactive File Lifecycle State Inspector (Section 03)
+      const stateDescriptions = {
+        untracked: {
+          label: '[UNTRACKED]',
+          colorClass: 'text-gh-red',
+          borderClass: 'border-gh-red/60',
+          desc: 'Appears in red under "Untracked files" in <code class="font-mono text-gh-text">git status</code>. Run <code class="font-mono text-gh-greenBright">git add &lt;file&gt;</code> to start tracking and stage it.'
+        },
+        unmodified: {
+          label: '[UNMODIFIED]',
+          colorClass: 'text-gh-text',
+          borderClass: 'border-gh-muted',
+          desc: 'File is cleanly saved in your latest commit. When all files are unmodified, <code class="font-mono text-gh-text">git status</code> reports "nothing to commit, working tree clean".'
+        },
+        modified: {
+          label: '[MODIFIED]',
+          colorClass: 'text-gh-yellow',
+          borderClass: 'border-gh-yellow/70',
+          desc: 'You edited a tracked file, so it differs from the last commit. Run <code class="font-mono text-gh-greenBright">git add &lt;file&gt;</code> to move it to the staging area.'
+        },
+        staged: {
+          label: '[STAGED]',
+          colorClass: 'text-gh-greenBright',
+          borderClass: 'border-gh-greenBright/70',
+          desc: 'Appears in green under "Changes to be committed". Run <code class="font-mono text-gh-purple">git commit -m "msg"</code> to permanently save it to local history.'
+        }
+      };
+
+      const stateCards = document.querySelectorAll('.state-card');
+      const stateInspector = document.getElementById('stateInspector');
+
+      stateCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const key = card.getAttribute('data-state');
+          const info = stateDescriptions[key];
+          if (!info) return;
+
+          stateCards.forEach((c) => {
+            c.classList.remove('border-2', 'border-gh-red/60', 'border-gh-muted', 'border-gh-yellow/70', 'border-gh-greenBright/70');
+            c.classList.add('border', 'border-gh-border');
+          });
+
+          card.classList.remove('border', 'border-gh-border');
+          card.classList.add('border-2', info.borderClass);
+
+          stateInspector.innerHTML = `
+            <div>
+              <span class="font-semibold ${info.colorClass} font-mono">${info.label}</span>
+              <span class="text-gh-muted ml-1.5">${info.desc}</span>
+            </div>
+          `;
+        });
+      });
+
+      // 3. Real-Time Search Filter & Ctrl+K Shortcut
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const shortcutBadge = document.getElementById('shortcutBadge');
+      const resetFilterBtn = document.getElementById('resetFilterBtn');
+      const sections = document.querySelectorAll('.manual-section');
+      const tocLinks = document.querySelectorAll('.toc-link');
+      const noResults = document.getElementById('noResults');
+      const sectionCounter = document.getElementById('sectionCounter');
+
+      function filterManual(query) {
+        const q = query.trim().toLowerCase();
+        let visibleCount = 0;
+
+        if (q.length > 0) {
+          clearSearchBtn.classList.remove('hidden');
+          shortcutBadge.classList.add('hidden');
+        } else {
+          clearSearchBtn.classList.add('hidden');
+          shortcutBadge.classList.remove('hidden');
+        }
+
+        sections.forEach((sec) => {
+          const text = sec.textContent.toLowerCase();
+          const secId = sec.id;
+          const matchingToc = document.querySelector(`.toc-link[data-target="${secId}"]`);
+
+          if (!q || text.includes(q)) {
+            sec.classList.remove('hidden');
+            if (matchingToc) matchingToc.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            sec.classList.add('hidden');
+            if (matchingToc) matchingToc.classList.add('hidden');
+          }
+        });
+
+        sectionCounter.textContent = `${visibleCount} ${visibleCount === 1 ? 'Module' : 'Modules'}`;
+        if (visibleCount === 0) {
+          noResults.classList.remove('hidden');
+        } else {
+          noResults.classList.add('hidden');
+        }
+      }
+
+      searchInput.addEventListener('input', (e) => filterManual(e.target.value));
+
+      function clearSearch() {
+        searchInput.value = '';
+        filterManual('');
+        searchInput.focus();
+      }
+
+      clearSearchBtn.addEventListener('click', clearSearch);
+      resetFilterBtn.addEventListener('click', clearSearch);
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+          clearSearch();
+          searchInput.blur();
+        }
+      });
+
+      // 4. Mobile Sidebar Drawer Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const sidebar = document.getElementById('sidebar');
+      const mobileBackdrop = document.getElementById('mobileBackdrop');
+
+      function openMobileMenu() {
+        sidebar.classList.remove('-translate-x-full');
+        mobileBackdrop.classList.remove('hidden');
+      }
+
+      function closeMobileMenu() {
+        sidebar.classList.add('-translate-x-full');
+        mobileBackdrop.classList.add('hidden');
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        if (sidebar.classList.contains('-translate-x-full')) {
+          openMobileMenu();
+        } else {
+          closeMobileMenu();
+        }
+      });
+
+      mobileBackdrop.addEventListener('click', closeMobileMenu);
+
+      tocLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) {
+            closeMobileMenu();
+          }
+        });
+      });
+
+      // 5. ScrollSpy for Active TOC Highlighting
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              tocLinks.forEach((link) => {
+                if (link.getAttribute('data-target') === id) {
+                  link.classList.add('nav-active');
+                  link.classList.remove('text-gh-muted');
+                } else {
+                  link.classList.remove('nav-active');
+                  link.classList.add('text-gh-muted');
+                }
+              });
+            }
+          });
+        },
+        { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 }
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+    });
+  </script>
+</body>
+</html>
